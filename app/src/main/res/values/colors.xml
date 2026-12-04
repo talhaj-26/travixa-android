@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TRAVIXA premium palette: deep navy, warm ivory, tropical teal, restrained gold. -->
+    <color name="navy_900">#0A1A2B</color>
+    <color name="navy_800">#0F2438</color>
+    <color name="navy_700">#16324A</color>
+    <color name="navy_600">#1F425F</color>
+    <color name="navy_on_surface">#10243A</color>
+
+    <color name="teal_700">#0A6A61</color>
+    <color name="teal_600">#0E7C72</color>
+    <color name="teal_500">#12A08F</color>
+    <color name="teal_100">#DDF1EC</color>
+
+    <color name="gold_600">#B08C43</color>
+    <color name="gold_500">#C9A45C</color>
+    <color name="gold_100">#F7EEDB</color>
+
+    <color name="ivory">#F8F4EC</color>
+    <color name="ivory_card">#FFFCF6</color>
+    <color name="ivory_sunk">#F1EADC</color>
+
+    <color name="ink">#12212E</color>
+    <color name="ink_muted">#5E6E7B</color>
+    <color name="ink_faint">#8A97A2</color>
+    <color name="line">#E6DFD2</color>
+
+    <color name="success">#1F7A4D</color>
+    <color name="success_bg">#E3F3EA</color>
+    <color name="warning">#8A6114</color>
+    <color name="warning_bg">#FBF0D6</color>
+    <color name="danger">#A8332B</color>
+    <color name="danger_bg">#FBE7E4</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white_80">#CCFFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_12">#1FFFFFFF</color>
+    <color name="navy_70">#B30A1A2B</color>
+    <color name="navy_60">#990A1A2B</color>
+    <color name="navy_40">#660A1A2B</color>
+
+    <color name="transparent">#00000000</color>
+</resources>

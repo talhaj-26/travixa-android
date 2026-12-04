@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_2">2dp</dimen>
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_6">6dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_10">10dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_14">14dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_18">18dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_28">28dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_40">40dp</dimen>
+    <dimen name="space_48">48dp</dimen>
+    <dimen name="bottom_nav_height">68dp</dimen>
+
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="card_radius_large">26dp</dimen>
+    <dimen name="button_radius">16dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+
+    <dimen name="hero_height">380dp</dimen>
+    <dimen name="detail_hero_height">330dp</dimen>
+    <dimen name="destination_card_width">264dp</dimen>
+    <dimen name="destination_card_height">300dp</dimen>
+    <dimen name="thumb_size">88dp</dimen>
+    <dimen name="avatar_size">64dp</dimen>
+    <dimen name="icon_small">18dp</dimen>
+    <dimen name="icon_medium">22dp</dimen>
+    <dimen name="icon_large">28dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+</resources>

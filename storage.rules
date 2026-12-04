@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// TRAVIXA Storage security rules.
+//
+//  * public-images/**  : world readable, written only by the trusted importer.
+//  * profiles/{uid}/** : readable/writable only by the owning Firebase UID.
+//  * Writes are limited to real images under 2 MB.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isSmallImage() {
+      return request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /public-images/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /profiles/{uid}/{allPaths=**} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isSmallImage();
+      allow delete: if isOwner(uid);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

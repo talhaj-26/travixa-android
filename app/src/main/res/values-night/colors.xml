@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_900">#101E2C</color><color name="navy_800">#152A3D</color><color name="navy_700">#1D3C51</color><color name="navy_600">#2B5268</color><color name="navy_on_surface">#DCEAF0</color>
+    <color name="teal_700">#70D2C4</color><color name="teal_600">#36BAAB</color><color name="teal_500">#62CEB6</color><color name="teal_100">#214B49</color>
+    <color name="gold_600">#DEBD75</color><color name="gold_500">#D6A64F</color><color name="gold_100">#2D2B24</color>
+    <color name="ivory">#0C1721</color><color name="ivory_card">#132331</color><color name="ivory_sunk">#1D2F3C</color>
+    <color name="ink">#F3F3EE</color><color name="ink_muted">#BAC5CC</color><color name="ink_faint">#95A5AE</color><color name="line">#29404D</color>
+    <color name="success">#82D3A4</color><color name="success_bg">#1C3A2C</color><color name="warning">#F2CC79</color><color name="warning_bg">#382F1C</color>
+    <color name="danger">#FF8C84</color><color name="danger_bg">#402421</color>
+    <color name="white">#FFFFFFFF</color><color name="black">#FF000000</color><color name="white_80">#CCFFFFFF</color><color name="white_70">#B3FFFFFF</color><color name="white_20">#33FFFFFF</color><color name="white_12">#1FFFFFFF</color>
+    <color name="navy_70">#B3101E2C</color><color name="navy_60">#99101E2C</color><color name="navy_40">#66101E2C</color><color name="transparent">#00000000</color>
+</resources>

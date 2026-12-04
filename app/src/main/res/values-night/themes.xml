@@ -1,0 +1,49 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Travixa" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_900</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/navy_700</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+
+        <item name="colorSecondary">@color/teal_600</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/teal_100</item>
+        <item name="colorOnSecondaryContainer">@color/navy_on_surface</item>
+
+        <item name="colorTertiary">@color/gold_500</item>
+        <item name="colorOnTertiary">@color/navy_900</item>
+
+        <item name="colorSurface">@color/ivory_card</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/ivory_sunk</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="colorOutlineVariant">@color/line</item>
+
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/white</item>
+
+        <item name="android:colorBackground">@color/ivory</item>
+        <item name="android:windowBackground">@color/ivory</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/ivory</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialCardViewStyle">@style/Widget.Travixa.Card</item>
+        <item name="materialButtonStyle">@style/Widget.Travixa.Button</item>
+        <item name="bottomNavigationStyle">@style/Widget.Travixa.BottomNav</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Travixa.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.Travixa.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/teal_600</item>
+        <item name="colorSurface">@color/ivory_card</item>
+        <item name="colorSurfaceContainerHigh">@color/ivory_card</item>
+        <item name="colorOnSurface">@color/ink</item>
+    </style>
+
+    <style name="Theme.Travixa" parent="Base.Theme.Travixa" />
+</resources>

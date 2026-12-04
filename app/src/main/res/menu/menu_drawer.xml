@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/drawer_home" android:icon="@drawable/ic_home" android:title="Home" />
+        <item android:id="@+id/drawer_explore" android:icon="@drawable/ic_explore" android:title="Explore Destinations" />
+        <item android:id="@+id/drawer_trips" android:icon="@drawable/ic_trips" android:title="My Trips" />
+        <item android:id="@+id/drawer_planner" android:icon="@drawable/ic_calendar" android:title="Trip Planner" />
+        <item android:id="@+id/drawer_expenses" android:icon="@drawable/ic_payment" android:title="Travel Expenses" />
+        <item android:id="@+id/drawer_gallery" android:icon="@drawable/ic_explore" android:title="Photo Gallery" />
+        <item android:id="@+id/drawer_shared" android:icon="@drawable/ic_share" android:title="Shared Itineraries" />
+        <item android:id="@+id/drawer_bookings" android:icon="@drawable/ic_bookings" android:title="My Bookings" />
+        <item android:id="@+id/drawer_support" android:icon="@drawable/ic_mail" android:title="Support" />
+        <item android:id="@+id/drawer_support_admin" android:icon="@drawable/ic_shield" android:title="Support inbox" android:visible="false" />
+        <item android:id="@+id/drawer_profile" android:icon="@drawable/ic_profile" android:title="Profile" />
+    </group>
+    <item android:title="TRAVIXA">
+        <menu>
+            <item android:id="@+id/drawer_settings" android:icon="@drawable/ic_settings" android:title="Settings" />
+            <item android:id="@+id/drawer_about" android:icon="@drawable/ic_info" android:title="About TRAVIXA" />
+            <item android:id="@+id/drawer_logout" android:icon="@drawable/ic_logout" android:title="Logout" android:visible="false" />
+        </menu>
+    </item>
+</menu>

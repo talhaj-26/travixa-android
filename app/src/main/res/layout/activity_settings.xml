@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ivory"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/settingsToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/ivory"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/navy_on_surface"
+        app:title="Settings"
+        app:titleTextColor="@color/navy_on_surface" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="28dp">
+
+            <TextView style="@style/TextAppearance.Travixa.H1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Your TRAVIXA preferences" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/ivory_card" app:cardCornerRadius="20dp" app:strokeColor="@color/line" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/TextAppearance.Travixa.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Account &amp; Profile" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center_vertical" android:orientation="horizontal">
+                        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/settingsPhoto" android:layout_width="64dp" android:layout_height="64dp" android:background="@drawable/bg_icon_circle_teal" android:contentDescription="Profile photo" android:scaleType="centerCrop" android:src="@drawable/ic_profile" app:shapeAppearanceOverlay="@style/ShapeAppearance.Travixa.Avatar" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:id="@+id/settingsName" style="@style/TextAppearance.Travixa.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" />
+                            <TextView android:id="@+id/settingsEmail" style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:maxLines="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Your display name and photo sync to your TRAVIXA cloud profile when available, with a device cache for offline use. Server account details are unchanged." android:textSize="12sp" />
+                    <LinearLayout android:id="@+id/settingsProfileActions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton android:id="@+id/settingsEditName" style="@style/Widget.Travixa.Button.Outline" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Edit display name" android:textSize="13sp" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/settingsEditPhoto" style="@style/Widget.Travixa.Button.Text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Change photo" android:textSize="13sp" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/settingsRemovePhoto" style="@style/Widget.Travixa.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Remove photo" android:visibility="gone" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/settingsSignIn" style="@style/Widget.Travixa.Button.Teal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Sign in to manage your profile" android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/ivory_card" app:cardCornerRadius="20dp" app:strokeColor="@color/line" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/TextAppearance.Travixa.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Appearance" />
+                    <TextView android:id="@+id/settingsThemeValue" style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/settingsChooseTheme" style="@style/Widget.Travixa.Button.Outline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Choose theme" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardBackgroundColor="@color/ivory_card" app:cardCornerRadius="20dp" app:strokeColor="@color/line" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/TextAppearance.Travixa.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notifications &amp; storage" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/settingsBookingNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Booking updates" android:textColor="@color/ink" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/settingsChatNotifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Support replies" android:textColor="@color/ink" />
+                    <TextView style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Preferences are saved on this device. Push delivery requires Firebase Cloud Messaging configuration, documented in the project setup; in-app support replies still update in real time." android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/settingsClearCache" style="@style/Widget.Travixa.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Clear local cache" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/settingsPasswordHelp" style="@style/Widget.Travixa.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Password &amp; account help" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardBackgroundColor="@color/ivory_card" app:cardCornerRadius="20dp" app:strokeColor="@color/line" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                    <TextView style="@style/TextAppearance.Travixa.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Privacy" />
+                    <TextView style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Manage device-only display preferences and review how this app stores your selected profile image." />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/settingsPrivacy" style="@style/Widget.Travixa.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Privacy details" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/settingsAbout" style="@style/Widget.Travixa.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="About TRAVIXA" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/settingsLogout" style="@style/Widget.Travixa.Button.Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Log out" android:visibility="gone" app:icon="@drawable/ic_logout" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

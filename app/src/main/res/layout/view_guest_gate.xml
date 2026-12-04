@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/guestGate"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/space_28"
+    android:visibility="gone">
+
+    <FrameLayout
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_avatar">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_shield"
+            app:tint="@color/teal_700" />
+    </FrameLayout>
+
+    <TextView
+        style="@style/TextAppearance.Travixa.H1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_20"
+        android:gravity="center"
+        android:text="@string/guest_gate_title" />
+
+    <TextView
+        style="@style/TextAppearance.Travixa.BodyMuted"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:gravity="center"
+        android:text="@string/guest_gate_body" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/gateSignIn"
+        style="@style/Widget.Travixa.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_24"
+        android:text="@string/guest_gate_sign_in" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/gateRegister"
+        style="@style/Widget.Travixa.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:text="@string/guest_gate_register" />
+
+</LinearLayout>

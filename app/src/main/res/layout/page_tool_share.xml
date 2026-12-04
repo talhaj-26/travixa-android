@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
+    <TextView style="@style/TextAppearance.Travixa.H1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Share an itinerary" />
+    <TextView style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Create a readable summary and share it with another app." />
+    <Spinner android:id="@+id/shareTripPicker" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:background="@drawable/bg_field_soft" android:paddingStart="10dp" android:paddingEnd="10dp" />
+    <TextView android:id="@+id/shareTripEmpty" style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:text="Create a trip in Trip Planner before sharing an itinerary." android:visibility="gone" />
+    <TextView android:id="@+id/shareTripSummary" style="@style/TextAppearance.Travixa.Body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="14dp" android:background="@drawable/bg_soft_panel" android:padding="16dp" android:textIsSelectable="true" />
+    <LinearLayout android:id="@+id/shareActions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/shareCopy" style="@style/Widget.Travixa.Button.Outline" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Copy" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/shareSend" style="@style/Widget.Travixa.Button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Share" app:icon="@drawable/ic_share" />
+    </LinearLayout>
+</LinearLayout>

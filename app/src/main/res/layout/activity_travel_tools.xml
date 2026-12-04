@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/ivory" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolsToolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/ivory" app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/navy_on_surface" app:title="My travel toolkit" app:titleTextColor="@color/navy_on_surface" />
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="false" android:scrollbars="none">
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toolsTabs" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="12dp" android:paddingEnd="12dp" app:singleSelection="true" app:selectionRequired="true">
+            <com.google.android.material.button.MaterialButton android:id="@+id/toolsTabPlanner" style="@style/Widget.Travixa.Button.Outline" android:layout_width="wrap_content" android:layout_height="42dp" android:text="Trips" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/toolsTabExpenses" style="@style/Widget.Travixa.Button.Outline" android:layout_width="wrap_content" android:layout_height="42dp" android:text="Expenses" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/toolsTabGallery" style="@style/Widget.Travixa.Button.Outline" android:layout_width="wrap_content" android:layout_height="42dp" android:text="Gallery" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/toolsTabShare" style="@style/Widget.Travixa.Button.Outline" android:layout_width="wrap_content" android:layout_height="42dp" android:text="Share" android:textSize="12sp" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+    </HorizontalScrollView>
+    <FrameLayout android:id="@+id/toolsPage" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

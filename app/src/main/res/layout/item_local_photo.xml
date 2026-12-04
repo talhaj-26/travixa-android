@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp" android:background="@drawable/bg_field_soft" android:orientation="vertical" android:padding="4dp">
+    <ImageView android:id="@+id/localPhotoImage" android:layout_width="match_parent" android:layout_height="116dp" android:contentDescription="Travel photo" android:scaleType="centerCrop" />
+    <TextView android:id="@+id/localPhotoCaption" style="@style/TextAppearance.Travixa.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:ellipsize="end" android:maxLines="2" android:textColor="@color/ink_muted" android:textAllCaps="false" android:text="Add a caption" />
+</LinearLayout>

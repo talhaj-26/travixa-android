@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
+    <TextView style="@style/TextAppearance.Travixa.H1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Plan your next escape" />
+    <TextView style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Your personal trip plans stay on this device." />
+    <com.google.android.material.button.MaterialButton android:id="@+id/plannerAdd" style="@style/Widget.Travixa.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Create a trip" app:icon="@drawable/ic_plus" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/plannerSuggest" style="@style/Widget.Travixa.Button.Outline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Suggest a trip with TRAVIXA" app:icon="@drawable/ic_explore" />
+    <TextView android:id="@+id/plannerSuggestNote" style="@style/TextAppearance.Travixa.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Smart Plan is rule-based and uses verified catalogue destinations. It never shows live availability or prices." />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:fillViewport="true">
+        <LinearLayout android:id="@+id/plannerRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

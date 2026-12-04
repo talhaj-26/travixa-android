@@ -1,0 +1,153 @@
+rules_version = '2';
+
+// TRAVIXA Firestore security rules.
+//
+// Design goals
+//  * Public catalogue (destinations/accommodations/rooms) is readable by all,
+//    writable only by a trusted sync process (Admin SDK / service account).
+//  * Private user data is scoped to request.auth.uid.
+//  * Support admins need the trusted custom claim `admin == true`; a client
+//    can never grant that claim to itself.
+//  * Every collection not explicitly matched below is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // ---------------------------------------------------------------
+    // Public catalogue (populated by tools/firebase-sync + importer)
+    // ---------------------------------------------------------------
+    match /destinations/{documentId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /accommodations/{documentId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /rooms/{documentId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // Per-user cloud data
+    // ---------------------------------------------------------------
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /user_profiles/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /user_settings/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /itineraries/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /expenses/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /favorites/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ---------------------------------------------------------------
+    // Customer support conversations
+    // ---------------------------------------------------------------
+    match /conversations/{conversationId} {
+      function conversation() {
+        return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+      }
+
+      // Reading a non-existent document is required before creating it. A
+      // non-existent document exposes no data, so this cannot leak a thread.
+      allow read: if signedIn() && (
+        resource == null
+        || resource.data.customerUid == request.auth.uid
+        || isAdmin());
+
+      allow create: if signedIn()
+        && request.resource.data.customerUid == request.auth.uid
+        && request.resource.data.status == 'OPEN'
+        && request.resource.data.keys().hasOnly([
+             'customerUid', 'customerName', 'customerEmail', 'springUserId',
+             'subject', 'status', 'createdAt', 'lastMessageAt',
+             'lastMessagePreview', 'unreadForCustomer', 'unreadForAdmin',
+             'assignedAdmin']);
+
+      // Customers may bump their own thread summary but cannot change the
+      // owner, cannot self-assign an admin, and cannot flip the status.
+      // Admins may update status / assignment fields.
+      allow update: if signedIn() && (
+        (resource.data.customerUid == request.auth.uid
+          && request.resource.data.customerUid == resource.data.customerUid
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.get('assignedAdmin', null)
+               == resource.data.get('assignedAdmin', null))
+        || isAdmin());
+
+      allow delete: if false;
+
+      // A single deterministic system welcome message may be created by the
+      // conversation owner when the first customer message is sent. The id,
+      // sender, role and exact text are fixed here, so a client cannot use
+      // this path to forge an administrative reply.
+      function isSystemWelcome(messageId) {
+        return messageId == 'welcome_' + conversationId
+          && request.resource.data.senderRole == 'SYSTEM'
+          && request.resource.data.senderUid == 'travixa-support'
+          && request.resource.data.welcome == true
+          && request.resource.data.read == true
+          && request.resource.data.text == 'Welcome to TRAVIXA Support! Thank you for contacting us. Your message has been received successfully. Our support team will review your request and get back to you as soon as possible. Please wait for our response. Thank you for your patience!'
+          && request.resource.data.keys().hasOnly([
+               'senderUid', 'senderRole', 'text', 'createdAt', 'read', 'welcome']);
+      }
+
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && (conversation().customerUid == request.auth.uid || isAdmin());
+
+        // A customer can only write a CUSTOMER message as themselves. An
+        // admin can only write an ADMIN message as themselves. Message
+        // content is immutable after creation.
+        allow create: if signedIn() && (
+          (conversation().customerUid == request.auth.uid
+            && request.resource.data.senderUid == request.auth.uid
+            && request.resource.data.senderRole == 'CUSTOMER')
+          || (isAdmin()
+            && request.resource.data.senderUid == request.auth.uid
+            && request.resource.data.senderRole == 'ADMIN')
+          || (conversation().customerUid == request.auth.uid
+            && isSystemWelcome(messageId)))
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 4000;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // Deny everything not explicitly allowed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

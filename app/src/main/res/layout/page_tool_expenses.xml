@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
+    <TextView style="@style/TextAppearance.Travixa.H1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Travel expenses" />
+    <TextView android:id="@+id/expenseTotal" style="@style/TextAppearance.Travixa.Price" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+    <TextView android:id="@+id/expenseSummary" style="@style/TextAppearance.Travixa.BodyMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/expenseAdd" style="@style/Widget.Travixa.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Add expense" app:icon="@drawable/ic_plus" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:fillViewport="true">
+        <LinearLayout android:id="@+id/expenseRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

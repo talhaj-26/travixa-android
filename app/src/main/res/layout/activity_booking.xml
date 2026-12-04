@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ivory"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/bookingToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/ivory"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/navy_on_surface"
+        app:title="@string/booking_title"
+        app:titleTextAppearance="@style/TextAppearance.Travixa.H2" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/bookingScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="@dimen/space_8"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_24">
+
+            <!-- Guest gate -->
+            <LinearLayout
+                android:id="@+id/bookingGuestGate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_gold_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/TextAppearance.Travixa.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/booking_login_required" />
+
+                <TextView
+                    style="@style/TextAppearance.Travixa.BodyMuted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/booking_login_required_body"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bookingSignIn"
+                    style="@style/Widget.Travixa.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:text="@string/sign_in" />
+            </LinearLayout>
+
+            <!-- Stay summary -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                app:cardBackgroundColor="@color/ivory_card"
+                app:cardCornerRadius="@dimen/card_radius"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/line"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_12">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp">
+
+                        <androidx.viewpager2.widget.ViewPager2
+                            android:id="@+id/bookingRoomPager"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:id="@+id/bookingRoomDots"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="@dimen/space_10"
+                            android:background="@drawable/bg_pill_glass"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingStart="@dimen/space_8"
+                            android:paddingEnd="@dimen/space_8" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/bookingSummaryRoom"
+                        style="@style/TextAppearance.Travixa.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:maxLines="2" />
+
+                    <TextView
+                        android:id="@+id/bookingSummaryAccommodation"
+                        style="@style/TextAppearance.Travixa.BodyMuted"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/bookingSummaryMeta"
+                        style="@style/TextAppearance.Travixa.BodyMuted"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/bookingSummaryPrice"
+                        style="@style/TextAppearance.Travixa.PriceSmall"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_6" />
+
+                    <TextView
+                        android:id="@+id/bookingImageNote"
+                        style="@style/TextAppearance.Travixa.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_6"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ink_muted"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Dates -->
+            <TextView
+                style="@style/TextAppearance.Travixa.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/booking_dates" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/bookingCheckInField"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_8"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field_soft"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_12">
+
+                    <TextView
+                        style="@style/TextAppearance.Travixa.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/booking_check_in" />
+
+                    <TextView
+                        android:id="@+id/bookingCheckIn"
+                        style="@style/TextAppearance.Travixa.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bookingCheckOutField"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field_soft"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_12">
+
+                    <TextView
+                        style="@style/TextAppearance.Travixa.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/booking_check_out" />
+
+                    <TextView
+                        android:id="@+id/bookingCheckOut"
+                        style="@style/TextAppearance.Travixa.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Guests and rooms -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_20"
+                android:background="@drawable/bg_soft_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/space_14">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Travixa.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/guests_label" />
+
+                        <TextView
+                            android:id="@+id/bookingGuestHint"
+                            style="@style/TextAppearance.Travixa.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/bookingGuestMinus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_qty_button"
+                        android:contentDescription="@string/guests_label"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_minus"
+                        app:tint="@color/navy_on_surface" />
+
+                    <TextView
+                        android:id="@+id/bookingGuestValue"
+                        style="@style/TextAppearance.Travixa.Price"
+                        android:layout_width="44dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center" />
+
+                    <ImageButton
+                        android:id="@+id/bookingGuestPlus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_qty_button"
+                        android:contentDescription="@string/guests_label"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_plus"
+                        app:tint="@color/navy_on_surface" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:background="@color/line" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Travixa.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/booking_rooms" />
+
+                        <TextView
+                            android:id="@+id/bookingRoomHint"
+                            style="@style/TextAppearance.Travixa.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/bookingRoomMinus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_qty_button"
+                        android:contentDescription="@string/booking_rooms"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_minus"
+                        app:tint="@color/navy_on_surface" />
+
+                    <TextView
+                        android:id="@+id/bookingRoomValue"
+                        style="@style/TextAppearance.Travixa.Price"
+                        android:layout_width="44dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center" />
+
+                    <ImageButton
+                        android:id="@+id/bookingRoomPlus"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_qty_button"
+                        android:contentDescription="@string/booking_rooms"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_plus"
+                        app:tint="@color/navy_on_surface" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Price estimate -->
+            <TextView
+                style="@style/TextAppearance.Travixa.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_24"
+                android:text="@string/booking_price_breakdown" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:background="@drawable/bg_soft_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/space_14">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/TextAppearance.Travixa.BodyMuted"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/booking_nights" />
+
+                    <TextView
+                        android:id="@+id/bookingNightsValue"
+                        style="@style/TextAppearance.Travixa.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/TextAppearance.Travixa.BodyMuted"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/booking_nightly" />
+
+                    <TextView
+                        android:id="@+id/bookingNightlyValue"
+                        style="@style/TextAppearance.Travixa.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/space_10"
+                    android:background="@color/line" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_10"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/TextAppearance.Travixa.Title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/booking_subtotal_estimate" />
+
+                    <TextView
+                        android:id="@+id/bookingSubtotalValue"
+                        style="@style/TextAppearance.Travixa.Price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextAppearance.Travixa.BodyMuted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_10"
+                android:text="@string/booking_estimate_note"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ivory_card"
+        android:elevation="12dp"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_12"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_12">
+
+        <TextView
+            android:id="@+id/bookingError"
+            style="@style/TextAppearance.Travixa.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_8"
+            android:background="@drawable/bg_danger_panel"
+            android:padding="@dimen/space_10"
+            android:textColor="@color/danger"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/bookingSubmit"
+            style="@style/Widget.Travixa.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/booking_submit" />
+
+        <ProgressBar
+            android:id="@+id/bookingProgress"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_8"
+            android:indeterminateTint="@color/teal_600"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</LinearLayout>
